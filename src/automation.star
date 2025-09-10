@@ -1,5 +1,5 @@
 # Import packages
-hardhat_package = import_module("github.com/LZeroAnalytics/hardhat-package/main.star")
+hardhat_package = import_module("github.com/0xBloctopus/hardhat-package/main.star")
 deployment = import_module("./deployment.star")
 node_utils = import_module("./node_utils.star")
 constants = import_module("./package_io/constants.star")
@@ -48,7 +48,7 @@ def _deploy_and_fund_nodes(plan, network_cfg, automation_cfg):
 
 
 def _deploy_and_config_automations2_3_contracts(plan, node_result, network_cfg, automation_cfg):
-    hardhat_package.run(plan, "github.com/LZeroAnalytics/chainlink-automations-contracts", env_vars = {
+    hardhat_package.run(plan, "github.com/0xBloctopus/chainlink-automations-contracts", env_vars = {
         "RPC_URL": network_cfg.get("rpc", ""),
         "PRIVATE_KEY": network_cfg.get("private_key", ""),
         "CHAIN_ID": str(network_cfg.get("chain_id", 0)),
